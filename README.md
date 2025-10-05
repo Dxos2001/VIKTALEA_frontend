@@ -1,59 +1,91 @@
-# VIKTALEAFrontend
+﻿# VIKTALEA Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.4.
+Aplicacion Angular 20 enfocada en la administracion de clientes para el ecosistema Viktalea. Incluye vistas para listar, crear, editar, activar e inactivar clientes, ademas de utilidades para retroalimentacion y confirmaciones.
 
-## Development server
+## Caracteristicas clave
+- Listado paginado con filtros por RUC y razon social
+- Formularios reactivos con validaciones para altas y ediciones
+- Modales de confirmacion para eliminar o reactivar registros
+- Sistema de notificaciones tipo toast y componente de carga reutilizable
+- Preparada para renderizado del lado del servidor (SSR) con Express
 
-To start a local development server, run:
+## Stack principal
+- Angular 20 con componentes standalone y router moderno
+- Tailwind CSS para los estilos utilitarios
+- RxJS para el manejo reactivo de flujos de datos
+- Express como capa de servidor para SSR
 
-```bash
-ng serve
-```
+## Requisitos previos
+- Node.js 18.19+ o 20.10+
+- npm 10+
+- (Opcional) Angular CLI 20 para ejecutar comandos 
+g
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Instalacion y puesta en marcha
+1. Instalar dependencias:
+   `ash
+   npm install
+   `
+2. Ajustar el endpoint del backend en src/environments/environment.ts (piUrl).
+3. Levantar el servidor de desarrollo:
+   `ash
+   npm start
+   `
+   El proyecto queda disponible en http://localhost:4200/ con recarga automatica.
 
-## Code scaffolding
+### Renderizado del lado del servidor (SSR)
+1. Generar el build completo:
+   `ash
+   npm run build
+   `
+2. Servir el bundle compilado:
+   `ash
+   npm run serve:ssr:VIKTALEA_frontend
+   `
+   El servidor Express atiende las solicitudes en el puerto configurado (valor por defecto 4000).
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Scripts disponibles
+- 
+pm start: ejecuta 
+g serve en modo desarrollo.
+- 
+pm run build: compila la aplicacion para produccion.
+- 
+pm run watch: genera builds incrementales en modo desarrollo.
+- 
+pm test: corre la suite de pruebas unitarias con Karma y Jasmine.
+- 
+pm run serve:ssr:VIKTALEA_frontend: levanta el servidor Node para SSR usando el build generado.
 
-```bash
-ng generate component component-name
-```
+## Estructura destacada
+- src/app/components/clientes-list/: listado, filtros y paginacion de clientes.
+- src/app/components/clientes-form/: formulario reactivo para alta y edicion.
+- src/app/core/models/: definicion de interfaces y contratos con el backend.
+- src/app/core/services/cliente/: cliente HTTP para las operaciones CRUD.
+- src/app/shared/components/: biblioteca reutilizable (loading, modal, toast).
+- src/server.ts: punto de entrada del servidor Express para SSR.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Estilos y UI
+- 	ailwind.config.js expone la configuracion de escaneo para clases utilitarias.
+- src/custom-theme.scss y src/styles.css centralizan estilos globales.
+- Los componentes comparten patrones de diseno responsivo apoyados en Tailwind.
 
-```bash
-ng generate --help
-```
+## Pruebas y calidad
+- Ejecutar 
+pm test para la bateria de pruebas unitarias.
+- Se recomienda agregar pruebas al crear nuevos componentes o servicios.
+- Mantener el estilo de codigo con Prettier (configuracion en package.json).
 
-## Building
+## Configuracion adicional
+- Personalizar variables de entorno duplicando src/environments/environment.ts segun los despliegues necesarios.
+- public/ alberga activos estaticos que se copian tal cual a la carpeta de distribucion.
 
-To build the project run:
+## Contribucion
+1. Crear una rama feature o fix.
+2. Implementar los cambios junto con las pruebas relevantes.
+3. Ejecutar 
+pm run build y 
+pm test antes de abrir el pull request.
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Licencia
+El proyecto se mantiene de forma privada para el equipo de Viktalea. Consultar al equipo de producto antes de redistribuir.

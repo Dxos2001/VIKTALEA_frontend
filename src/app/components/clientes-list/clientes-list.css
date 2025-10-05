@@ -1,0 +1,129 @@
+/* Hace que el host no colapse y permita overlays relativos dentro */
+:host {
+  display: block;
+}
+
+/* === Tabla === */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Header sticky cuando hay scroll horizontal/vertical */
+thead th {
+  position: sticky;
+  top: 0;
+  background: #f9fafb;       /* gris clarito (equivalente a bg-gray-50) */
+  z-index: 1;
+  border-bottom: 1px solid #e5e7eb; /* gray-200 */
+  /* Si usas Tailwind en componentes, podrías:
+   * @apply sticky top-0 bg-gray-50 z-10 border-b border-gray-200;
+   */
+}
+
+/* Cebreado + hover suave en filas (sin afectar el “no data” row) */
+tbody tr:nth-child(even) {
+  background: #fafafa; /* muy leve */
+  /* @apply even:bg-gray-50; */
+}
+tbody tr:hover {
+  background: #f3f4f6; /* gray-100 */
+  /* @apply hover:bg-gray-100; */
+}
+
+/* Celdas: controla wrap/ellipsis en pantallas pequeñas */
+td, th {
+  vertical-align: middle;
+  word-break: break-word;
+}
+
+/* Si tienes correos/direcciones largas, opcionalmente fuerza ellipsis:
+ * .cell-ellipsis { max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ * y aplicas class="cell-ellipsis" en las columnas que quieras.
+ */
+
+/* === Controles === */
+
+/* Botones de paginación: cuando están disabled, ya tienes la clase de Tailwind en HTML,
+   pero reforzamos el cursor (por si alguna hoja global pisa estilos) */
+button[disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Selector pageSize: suaviza focus en navegadores que no muestran ring de Tailwind */
+select:focus,
+input:focus,
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .35); /* azul suave */
+  border-color: #93c5fd;
+  /* @apply outline-none ring-2 ring-blue-400/50 border-blue-300; */
+}
+
+/* Inputs: alineación vertical consistente en grid estrechas */
+input {
+  min-height: 40px;
+}
+
+/* “No data” row centrado mejor en tablas altas */
+tbody tr td[colspan] {
+  text-align: center;
+  color: #6b7280; /* gray-500 */
+}
+
+/* === Scroll containers === */
+
+/* Contenedor con scroll (el div que envuelve la tabla ya tiene overflow-auto),
+   aquí suavizamos la barra en navegadores webkit  */
+:host ::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+:host ::-webkit-scrollbar-thumb {
+  background: #d1d5db; /* gray-300 */
+  border-radius: 9999px;
+}
+:host ::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af; /* gray-400 */
+}
+
+/* === Loading overlay (si tu <app-loading> es position: absolute/fixed) ===
+   Si tu componente Loading no trae estilos, puedes usar esto como base:
+   Aplica estas clases dentro del propio componente; lo dejamos aquí por si fuera
+   un wrapper sin estilos. El HTML actual ya usa <app-loading *ngIf="isLoading">.
+*/
+/*
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.65);
+  display: grid;
+  place-items: center;
+  z-index: 20;
+}
+*/
+
+/* === Modal ===
+   Tu <app-modal> ya maneja sus estilos internos. Si necesitas subir su z-index por
+   encima de la tabla sticky/overlays:
+*/
+/*
+app-modal {
+  z-index: 50;
+  position: relative;
+}
+*/
+
+/* === Pequeños ajustes responsive === */
+@media (max-width: 640px) {
+  /* Reduce padding en celdas para tabla compacta en móviles */
+  td, th {
+    padding: 0.5rem !important;
+  }
+  /* El título y botón “Nuevo cliente” se apilan mejor si haces wrap en HTML,
+     pero por si acaso, permitimos salto natural */
+  h1 {
+    line-height: 1.25;
+  }
+}
