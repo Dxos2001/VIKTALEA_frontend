@@ -23,39 +23,34 @@ g
 
 ## Instalacion y puesta en marcha
 1. Instalar dependencias:
-   `ash
+   `bash
    npm install
    `
-2. Ajustar el endpoint del backend en src/environments/environment.ts (piUrl).
+2. Ajustar el endpoint del backend en src/environments/environment.ts (ApiUrl).
 3. Levantar el servidor de desarrollo:
-   `ash
+   `bash
    npm start
    `
    El proyecto queda disponible en http://localhost:4200/ con recarga automatica.
 
 ### Renderizado del lado del servidor (SSR)
 1. Generar el build completo:
-   `ash
+   `bash
    npm run build
    `
 2. Servir el bundle compilado:
-   `ash
+   `bash
    npm run serve:ssr:VIKTALEA_frontend
    `
    El servidor Express atiende las solicitudes en el puerto configurado (valor por defecto 4000).
 
 ## Scripts disponibles
-- 
-pm start: ejecuta 
-g serve en modo desarrollo.
-- 
-pm run build: compila la aplicacion para produccion.
-- 
-pm run watch: genera builds incrementales en modo desarrollo.
-- 
-pm test: corre la suite de pruebas unitarias con Karma y Jasmine.
-- 
-pm run serve:ssr:VIKTALEA_frontend: levanta el servidor Node para SSR usando el build generado.
+- npm start: ejecuta 
+- ng serve en modo desarrollo.
+- npm run build: compila la aplicacion para produccion.
+- npm run watch: genera builds incrementales en modo desarrollo.
+- npm test: corre la suite de pruebas unitarias con Karma y Jasmine.
+- npm run serve:ssr:VIKTALEA_frontend: levanta el servidor Node para SSR usando el build generado.
 
 ## Estructura destacada
 - src/app/components/clientes-list/: listado, filtros y paginacion de clientes.
